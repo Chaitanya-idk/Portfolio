@@ -25,44 +25,46 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
     : activeIndex;
 
   const dialRotation = (previewIndex / RESUME_DATA.navigation.length) * 360;
+  const pct = String(Math.round(scrollProgress * 100)).padStart(3, '0');
 
   return (
     <>
-      {/* Top F1 Telemetry Status Header */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.07] bg-[#05070B]/75 backdrop-blur-xl">
-        {/* Scroll Progress Telemetry Hairline */}
+      {/* Full-Bleed Top F1 Telemetry Status Header */}
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.08] bg-[#05070B]/80 backdrop-blur-xl">
+        {/* Full-Width Scroll Progress Telemetry Bar */}
         <div className="h-[2px] w-full bg-white/[0.04]">
           <div
-            className="h-full bg-gradient-to-r from-[#2563EB] via-[#00E5FF] to-[#7C3AED] transition-all duration-150"
+            className="h-full bg-gradient-to-r from-[#2563EB] via-[#00E5FF] to-[#7C3AED] transition-[width] duration-100 ease-out"
             style={{ width: `${Math.max(2, scrollProgress * 100)}%` }}
           />
         </div>
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          {/* Left Callsign */}
+        <div className="mx-auto flex w-full max-w-[1680px] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12 xl:px-16">
+          {/* Left Callsign + Live Active Sector Readout */}
           <button
             type="button"
             onClick={() => onNavigate('home')}
             data-cursor="HOME"
             className="group flex items-center gap-3 text-left"
           >
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/10">
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#00E5FF]/45 bg-[#00E5FF]/10">
               <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_10px_#00E5FF]" />
             </div>
             <div>
-              <div className="font-mono text-[11px] font-semibold tracking-[0.22em] text-white transition-colors group-hover:text-[#00E5FF]">
-                {RESUME_DATA.identity.shortCallsign}
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.22em] text-white transition-colors group-hover:text-[#00E5FF]">
+                <span>{RESUME_DATA.identity.shortCallsign}</span>
+                <span className="hidden text-[#00E5FF]/70 sm:inline">· {pct}%</span>
               </div>
-              <div className="hidden font-mono text-[9px] tracking-[0.18em] text-slate-400 sm:block">
-                CHAITANYA · {activeNav.num} // {activeNav.label}
+              <div className="font-mono text-[9px] tracking-[0.18em] text-slate-400">
+                {activeNav.num} // {activeNav.label}
               </div>
             </div>
           </button>
 
-          {/* Center Compact Telemetry Sector Strip (Desktop) */}
+          {/* Center-Wide Telemetry Sector Navigation (Desktop) */}
           <nav
             aria-label="Primary sections"
-            className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-1 lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-white/[0.09] bg-white/[0.03] px-2 py-1 lg:flex"
           >
             {RESUME_DATA.navigation.map((item) => {
               const isActive = item.id === activeId;
@@ -72,19 +74,19 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
                   type="button"
                   onClick={() => onNavigate(item.id)}
                   data-cursor={item.num}
-                  className={`relative rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] transition-colors ${
+                  className={`relative rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.15em] transition-colors xl:px-3.5 ${
                     isActive ? 'text-[#05070B]' : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#00E5FF] shadow-[0_0_18px_rgba(0,229,255,0.45)]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.45)]"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5 font-semibold">
-                    <span className={isActive ? 'text-[#05070B]/70' : 'text-[#00E5FF]/70'}>
+                    <span className={isActive ? 'text-[#05070B]/75' : 'text-[#00E5FF]/75'}>
                       {item.num}
                     </span>
                     <span>{item.label}</span>
@@ -94,13 +96,13 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
             })}
           </nav>
 
-          {/* Right Orbital Dial Trigger & Resume Download */}
+          {/* Right Actions: Resume Download + Orbital Nav Deck */}
           <div className="flex items-center gap-2.5">
             <a
               href={RESUME_DATA.identity.resumePdfPath}
               download={RESUME_DATA.identity.resumeDownloadName}
               data-cursor="PDF"
-              className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-slate-200 transition hover:border-[#00E5FF]/50 hover:text-[#00E5FF] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-[10px] tracking-[0.16em] text-slate-200 transition hover:border-[#00E5FF]/60 hover:text-[#00E5FF] sm:inline-flex"
             >
               <Download className="h-3.5 w-3.5" />
               <span>RESUME</span>
@@ -111,7 +113,7 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
               onClick={() => setDialOpen(true)}
               data-cursor="ORBIT"
               aria-label="Open orbital navigation deck"
-              className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/10 px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#00E5FF] transition hover:bg-[#00E5FF]/20"
+              className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/45 bg-[#00E5FF]/10 px-4 py-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#00E5FF] transition hover:bg-[#00E5FF]/20"
             >
               <Compass className="h-3.5 w-3.5" />
               <span>ORBITAL NAV</span>
@@ -120,10 +122,10 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
         </div>
       </header>
 
-      {/* Right-Edge Telemetry Sector Rail (Desktop XL) */}
+      {/* Right-Edge Telemetry Sector Rail */}
       <aside
         aria-label="Sector telemetry indicator"
-        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+        className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex"
       >
         {RESUME_DATA.navigation.map((item) => {
           const isActive = item.id === activeId;
@@ -156,15 +158,15 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
         })}
       </aside>
 
-      {/* Interactive 3D-Inspired Orbital Navigation Deck Overlay */}
+      {/* Interactive Orbital Navigation Deck Overlay */}
       <AnimatePresence>
         {dialOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#05070B]/90 p-6 backdrop-blur-2xl"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#05070B]/92 p-6 backdrop-blur-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Orbital Navigation System"
@@ -181,13 +183,10 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative grid w-full max-w-5xl items-center gap-10 lg:grid-cols-2">
-              {/* Interactive Rotating Orbital Ring Dial */}
-              <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px]">
-                {/* Outer static coordinate ring */}
+            <div className="relative grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
+              <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[390px] sm:w-[390px]">
                 <div className="absolute inset-0 rounded-full border border-dashed border-white/15" />
 
-                {/* Rotating directional telemetry pointer ring */}
                 <motion.div
                   animate={{ rotate: dialRotation }}
                   transition={{ type: 'spring', stiffness: 160, damping: 22 }}
@@ -196,14 +195,12 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
                   <div className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l-2 border-t-2 border-[#00E5FF] bg-[#05070B]" />
                 </motion.div>
 
-                {/* Inner counter-ring */}
                 <motion.div
                   animate={{ rotate: -dialRotation * 0.6 }}
                   transition={{ type: 'spring', stiffness: 140, damping: 24 }}
                   className="absolute inset-16 rounded-full border border-[#2563EB]/45"
                 />
 
-                {/* Center Telemetry Readout */}
                 <div className="relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full border border-white/10 bg-[#0A0E17]/90 text-center shadow-[0_0_50px_rgba(0,229,255,0.12)]">
                   <span className="font-mono text-[10px] tracking-[0.22em] text-[#00E5FF]">
                     SECTOR {RESUME_DATA.navigation[previewIndex]?.num}
@@ -216,10 +213,10 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
                   </span>
                 </div>
 
-                {/* Orbital Sector Nodes around circumference */}
                 {RESUME_DATA.navigation.map((item, idx) => {
-                  const angleRad = ((idx / RESUME_DATA.navigation.length) * Math.PI * 2) - Math.PI / 2;
-                  const radius = 48; // % from center
+                  const angleRad =
+                    (idx / RESUME_DATA.navigation.length) * Math.PI * 2 - Math.PI / 2;
+                  const radius = 48;
                   const left = 50 + radius * Math.cos(angleRad);
                   const top = 50 + radius * Math.sin(angleRad);
                   const isActive = item.id === activeId;
@@ -248,7 +245,6 @@ export const OrbitalNav: React.FC<OrbitalNavProps> = ({
                 })}
               </div>
 
-              {/* Sector Command List */}
               <div className="space-y-2">
                 <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.24em] text-[#00E5FF]">
                   ORBITAL COMMAND // SELECT SECTOR

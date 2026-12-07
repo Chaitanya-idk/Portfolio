@@ -35,9 +35,9 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
 
   if (project.themeVariant === 'sage') {
     return (
-      <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl border border-[#00E5FF]/25 bg-[#060C16] p-5">
+      <div className="relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-[#00E5FF]/25 bg-[#060C16] p-6">
         <div
-          className="pointer-events-none absolute inset-0 opacity-40"
+          className="pointer-events-none absolute inset-0 opacity-45"
           style={{
             background:
               'radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.22), transparent 55%), radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.2), transparent 50%)',
@@ -51,9 +51,9 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
           <span className="text-[#10B981]">5 CROPS · KAGGLE GPU</span>
         </div>
 
-        <div className="relative z-10 my-4 grid items-center gap-4 sm:grid-cols-5">
+        <div className="relative z-10 my-5 grid items-center gap-5 sm:grid-cols-5">
           <div className="flex items-center justify-center sm:col-span-2">
-            <svg viewBox="0 0 180 180" className="h-36 w-36">
+            <svg viewBox="0 0 180 180" className="h-40 w-40">
               <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(0,229,255,0.2)" strokeDasharray="4 4" />
               <circle cx="90" cy="90" r="56" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.45)" />
               <path
@@ -77,7 +77,7 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
                 type="button"
                 onClick={() => setActiveNode(idx)}
                 data-cursor="NODE"
-                className={`flex w-full items-center justify-between rounded-lg border px-3 py-1.5 text-left font-mono text-[11px] transition ${
+                className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left font-mono text-[11px] transition ${
                   activeNode === idx
                     ? 'border-[#00E5FF]/60 bg-[#00E5FF]/15 text-white'
                     : 'border-white/[0.07] bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-slate-200'
@@ -94,7 +94,7 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
           </div>
         </div>
 
-        <div className="relative z-10 rounded-lg border border-white/[0.08] bg-black/35 px-3 py-2 font-mono text-[11px] text-slate-300">
+        <div className="relative z-10 rounded-lg border border-white/[0.08] bg-black/40 px-3.5 py-2.5 font-mono text-[11px] text-slate-300">
           <span className="text-[#00E5FF]">TRACE 0{activeNode + 1}: </span>
           {SAGE_TRACE_DESCRIPTIONS[activeNode]}
         </div>
@@ -104,7 +104,7 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
 
   if (project.themeVariant === 'vschat') {
     return (
-      <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl border border-[#7C3AED]/30 bg-[#070914] p-5">
+      <div className="relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-[#7C3AED]/30 bg-[#070914] p-6">
         <div
           className="pointer-events-none absolute inset-0 opacity-45"
           style={{
@@ -121,16 +121,16 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
             type="button"
             onClick={() => setShowPlaintext((p) => !p)}
             data-cursor="VIEW"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#7C3AED]/50 bg-[#7C3AED]/15 px-2.5 py-0.5 text-[9px] text-[#DDD6FE] transition hover:bg-[#7C3AED]/30"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#7C3AED]/50 bg-[#7C3AED]/15 px-3 py-1 text-[9px] text-[#DDD6FE] transition hover:bg-[#7C3AED]/30"
           >
             {showPlaintext ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
             <span>{showPlaintext ? 'CLIENT VIEW' : 'SERVER VIEW'}</span>
           </button>
         </div>
 
-        <div className="relative z-10 my-4 space-y-3">
-          <div className="grid grid-cols-3 items-center gap-2 rounded-xl border border-white/10 bg-black/45 p-3 font-mono text-[10px]">
-            <div className="rounded-lg border border-[#00E5FF]/35 bg-[#00E5FF]/10 p-2.5 text-center">
+        <div className="relative z-10 my-5 space-y-3">
+          <div className="grid grid-cols-3 items-center gap-2.5 rounded-xl border border-white/10 bg-black/45 p-3.5 font-mono text-[10px]">
+            <div className="rounded-lg border border-[#00E5FF]/35 bg-[#00E5FF]/10 p-3 text-center">
               <div className="text-[#00E5FF]">CLIENT A</div>
               <div className="mt-1 text-[9px] text-slate-400">ENCRYPT LOCAL</div>
             </div>
@@ -138,22 +138,22 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
               <div className="text-[9px] tracking-[0.18em] text-[#A78BFA]">
                 {showPlaintext ? 'CLIENT DECRYPTED' : 'BLIND SERVER'}
               </div>
-              <div className="my-1.5 h-[2px] w-full bg-gradient-to-r from-[#00E5FF] via-[#7C3AED] to-[#00E5FF]" />
-              <div className="truncate rounded bg-white/[0.04] px-1.5 py-0.5 text-[9px] text-slate-300">
+              <div className="my-2 h-[2px] w-full bg-gradient-to-r from-[#00E5FF] via-[#7C3AED] to-[#00E5FF]" />
+              <div className="truncate rounded bg-white/[0.04] px-2 py-1 text-[9px] text-slate-300">
                 {showPlaintext ? '"Watch party @ 21:00"' : '9f8a7c2e1b04d...'}
               </div>
             </div>
-            <div className="rounded-lg border border-[#7C3AED]/45 bg-[#7C3AED]/15 p-2.5 text-center">
+            <div className="rounded-lg border border-[#7C3AED]/45 bg-[#7C3AED]/15 p-3 text-center">
               <div className="text-[#C4B5FD]">CLIENT B</div>
               <div className="mt-1 text-[9px] text-slate-400">DECRYPT LOCAL</div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             {project.architectureNodes.slice(0, 4).map((node, idx) => (
               <div
                 key={node}
-                className="rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 py-2 font-mono text-[10px] text-slate-300"
+                className="rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 py-2.5 font-mono text-[10px] text-slate-300"
               >
                 <span className="mr-1.5 text-[#A78BFA]">0{idx + 1}</span>
                 {node}
@@ -171,7 +171,7 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
   }
 
   return (
-    <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl border border-[#2563EB]/30 bg-[#060A14] p-5">
+    <div className="relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-[#2563EB]/30 bg-[#060A14] p-6">
       <div
         className="pointer-events-none absolute inset-0 opacity-45"
         style={{
@@ -188,15 +188,15 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
           type="button"
           onClick={() => setRunnerRan((p) => !p)}
           data-cursor="RUN"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/10 px-2.5 py-0.5 text-[9px] text-[#00E5FF] transition hover:bg-[#00E5FF] hover:text-[#05070B]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/10 px-3 py-1 text-[9px] text-[#00E5FF] transition hover:bg-[#00E5FF] hover:text-[#05070B]"
         >
           <Play className="h-2.5 w-2.5" />
           <span>{runnerRan ? 'RESET TRACE' : 'SIMULATE RUN'}</span>
         </button>
       </div>
 
-      <div className="relative z-10 my-4 rounded-xl border border-white/10 bg-[#04070D] p-3.5 font-mono text-[11px]">
-        <div className="mb-2 flex items-center gap-1.5">
+      <div className="relative z-10 my-5 rounded-xl border border-white/10 bg-[#04070D] p-4 font-mono text-[11px]">
+        <div className="mb-2.5 flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-rose-500/70" />
           <span className="h-2 w-2 rounded-full bg-amber-400/70" />
           <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
@@ -215,15 +215,15 @@ const ProjectVisualStage: React.FC<{ project: ProjectItem }> = ({ project }) => 
           <div className="text-slate-400">{'}'};</div>
         </div>
         {runnerRan && (
-          <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[10px] text-emerald-300">
+          <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-[10px] text-emerald-300">
             POST /api/execute → 200 OK · Backend response rendered in runner
           </div>
         )}
-        <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-3">
+        <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-3">
           {project.architectureNodes.map((n) => (
             <span
               key={n}
-              className="rounded border border-[#2563EB]/35 bg-[#2563EB]/10 px-2 py-0.5 text-[10px] text-slate-200"
+              className="rounded border border-[#2563EB]/35 bg-[#2563EB]/10 px-2.5 py-1 text-[10px] text-slate-200"
             >
               {n}
             </span>
@@ -253,14 +253,17 @@ const ProjectShowcaseCard: React.FC<{ project: ProjectItem; index: number }> = (
     const rect = previewRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -py * 8, ry: px * 10 });
+    setTilt({ rx: -py * 7, ry: px * 9 });
   };
 
   const isEven = index % 2 === 1;
 
   return (
-    <article className="project-card hud-glass telemetry-corners group rounded-3xl p-6 transition-colors duration-300 hover:border-white/20 sm:p-8 lg:p-10">
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+    <article
+      id={`project-${project.id}`}
+      className="project-card hud-glass telemetry-corners group rounded-3xl p-6 transition-colors duration-300 hover:border-white/20 sm:p-8 lg:p-10 xl:p-12"
+    >
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div
           className={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
           style={{ perspective: '1200px' }}
@@ -285,7 +288,7 @@ const ProjectShowcaseCard: React.FC<{ project: ProjectItem; index: number }> = (
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span
-                className="font-display text-4xl font-extrabold tracking-tighter"
+                className="font-display text-4xl font-extrabold tracking-tighter xl:text-5xl"
                 style={{ color: project.accent }}
               >
                 {project.code}
@@ -302,7 +305,7 @@ const ProjectShowcaseCard: React.FC<{ project: ProjectItem; index: number }> = (
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="REPO"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-white transition hover:border-[#00E5FF] hover:text-[#00E5FF]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-white transition hover:border-[#00E5FF] hover:text-[#00E5FF]"
               >
                 <GitBranch className="h-3.5 w-3.5" />
                 <span>GITHUB</span>
@@ -314,7 +317,7 @@ const ProjectShowcaseCard: React.FC<{ project: ProjectItem; index: number }> = (
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="PROFILE"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.02] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.14em] text-slate-400 transition hover:border-white/30 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-slate-400 transition hover:border-white/30 hover:text-white"
               >
                 <Terminal className="h-3.5 w-3.5" />
                 <span>GITHUB PROFILE</span>
@@ -324,28 +327,32 @@ const ProjectShowcaseCard: React.FC<{ project: ProjectItem; index: number }> = (
           </div>
 
           <div>
-            <h3 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h3 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl xl:text-5xl">
               {project.name}
             </h3>
-            <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-[#00E5FF]">
+            <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.18em] text-[#00E5FF]">
               {project.subtitle}
             </p>
           </div>
 
-          <p className="text-base leading-relaxed text-slate-200">{project.oneLiner}</p>
+          <p className="text-base leading-relaxed text-slate-200 xl:text-lg">{project.oneLiner}</p>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
+            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
                 PROBLEM SOLVED
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{project.problem}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                {project.problem}
+              </p>
             </div>
-            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
+            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#00E5FF]">
                 MY CONTRIBUTION
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{project.contribution}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                {project.contribution}
+              </p>
             </div>
           </div>
 
@@ -353,7 +360,7 @@ const ProjectShowcaseCard: React.FC<{ project: ProjectItem; index: number }> = (
             {project.tools.map((tool) => (
               <span
                 key={tool}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-200"
+                className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-[11px] text-slate-200"
               >
                 {tool}
               </span>
@@ -436,26 +443,42 @@ export const ProjectsSection: React.FC = () => {
     return () => ctx.revert();
   }, [reducedMotion]);
 
+  const jumpToProject = (id: string) => {
+    const el = document.getElementById(`project-${id}`);
+    el?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+  };
+
   return (
     <section
       id="projects"
       ref={sectionRef}
-      className="relative px-4 py-24 sm:px-6 lg:px-10 lg:py-32"
+      className="relative w-full px-5 py-24 sm:px-8 lg:px-12 xl:px-16 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
+      <div className="mx-auto w-full max-w-[1680px]">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#00E5FF]">
               03 // ENGINEERING SHOWCASE
             </div>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl xl:text-6xl">
               FLAGSHIP BUILDS &amp; SYSTEMS
             </h2>
           </div>
-          <p className="max-w-md font-mono text-xs leading-relaxed text-slate-400">
-            Production-oriented full-stack architectures, fine-tuned Vision-Language AI, and
-            zero-knowledge cryptographic systems.
-          </p>
+
+          {/* Quick Spec Jump Bar */}
+          <div className="flex flex-wrap items-center gap-2">
+            {RESUME_DATA.projects.map((proj) => (
+              <button
+                key={proj.id}
+                type="button"
+                onClick={() => jumpToProject(proj.id)}
+                data-cursor={proj.code}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-mono text-[10px] tracking-[0.18em] text-slate-300 transition hover:border-[#00E5FF]/50 hover:text-[#00E5FF]"
+              >
+                {proj.code} · {proj.name.toUpperCase()}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-10">

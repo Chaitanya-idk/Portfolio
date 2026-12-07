@@ -5,6 +5,7 @@ export const CustomCursor: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef<{ active: boolean; label: string }>({ active: false, label: '' });
   const [label, setLabel] = useState<string>('');
   const [active, setActive] = useState<boolean>(false);
   const [enabled, setEnabled] = useState<boolean>(false);
@@ -26,24 +27,34 @@ export const CustomCursor: React.FC = () => {
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+
+      // Instant 1:1 tracking for precision dot (zero lag)
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       }
 
       const target = (e.target as HTMLElement | null)?.closest('[data-cursor], a, button');
-      if (target) {
-        setActive(true);
-        const customLabel = target.getAttribute('data-cursor') || '';
-        setLabel(customLabel);
-      } else {
-        setActive(false);
-        setLabel('');
+      const nextActive = Boolean(target);
+      const nextLabel = target?.getAttribute('data-cursor') || '';
+
+      if (
+        nextActive !== stateRef.current.active ||
+        nextLabel !== stateRef.current.label
+      ) {
+        stateRef.current = { active: nextActive, label: nextLabel };
+        setActive(nextActive);
+        setLabel(nextLabel);
       }
     };
 
     const animate = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
+      // Snappy spring-like follow without CSS transition fighting transform
+      ringX += (mouseX - ringX) * 0.42;
+      ringY += (mouseY - ringY) * 0.42;
+
+      if (Math.abs(mouseX - ringX) < 0.15) ringX = mouseX;
+      if (Math.abs(mouseY - ringY) < 0.15) ringY = mouseY;
+
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
@@ -64,18 +75,18 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[90]" aria-hidden="true">
-      {/* Inner Precision Reticle Dot */}
+      {/* Instant 1:1 Precision Reticle Dot */}
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_12px_#00E5FF]"
+        className="fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_10px_#00E5FF] will-change-transform"
       />
-      {/* Outer Lagging Telemetry Ring */}
+      {/* Snappy Outer Telemetry Ring — NEVER transition transform */}
       <div
         ref={ringRef}
-        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-all duration-200 ${
+        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border will-change-transform transition-[width,height,margin,border-color,background-color] duration-150 ease-out ${
           active
-            ? '-ml-7 -mt-7 h-14 w-14 border-[#00E5FF]/80 bg-[#00E5FF]/10 backdrop-blur-[2px]'
-            : '-ml-4 -mt-4 h-8 w-8 border-white/25'
+            ? '-ml-7 -mt-7 h-14 w-14 border-[#00E5FF]/90 bg-[#00E5FF]/12'
+            : '-ml-4 -mt-4 h-8 w-8 border-white/30'
         }`}
       >
         {label && (

@@ -7,33 +7,50 @@ export function useActiveSection(): { activeId: string; scrollProgress: number }
 
   useEffect(() => {
     const sectionIds = RESUME_DATA.navigation.map((n) => n.id);
+    let rafPending = false;
 
-    const handleScroll = () => {
+    const evaluateSections = () => {
+      rafPending = false;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
       setScrollProgress(progress);
 
-      const viewportMid = window.scrollY + window.innerHeight * 0.38;
+      // If near the very bottom, activate Contact
+      if (docHeight > 0 && scrollY >= docHeight - 60) {
+        setActiveId('contact');
+        return;
+      }
+
+      // Use viewport-relative getBoundingClientRect() so nested offsetParent never skews position
+      const triggerY = window.innerHeight * 0.36;
       let current = sectionIds[0];
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          if (viewportMid >= top) {
-            current = id;
-          }
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom > 80) {
+          current = id;
         }
       }
+
       setActiveId(current);
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    const scheduleEval = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(evaluateSections);
+    };
+
+    evaluateSections();
+    window.addEventListener('scroll', scheduleEval, { passive: true });
+    window.addEventListener('resize', scheduleEval, { passive: true });
+
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scroll', scheduleEval);
+      window.removeEventListener('resize', scheduleEval);
     };
   }, []);
 

@@ -52,31 +52,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onBackToTop }) =
   return (
     <footer
       id="contact"
-      className="relative border-t border-white/[0.08] px-4 pb-12 pt-24 sm:px-6 lg:px-10 lg:pt-32"
+      className="relative w-full border-t border-white/[0.08] px-5 pb-12 pt-24 sm:px-8 lg:px-12 xl:px-16 lg:pt-32"
     >
-      <div className="mx-auto max-w-7xl">
-        {/* Sector Tag */}
+      <div className="mx-auto w-full max-w-[1680px]">
         <div className="mb-6 font-mono text-[11px] uppercase tracking-[0.26em] text-[#00E5FF]">
           07 // FINAL DESTINATION · UPLINK
         </div>
 
-        {/* Cinematic Closing Heading */}
-        <h2 className="max-w-4xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
+        <h2 className="max-w-5xl font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.03em] text-white sm:text-6xl xl:text-7xl">
           LET&apos;S BUILD{' '}
           <span className="bg-gradient-to-r from-[#00E5FF] via-[#60A5FA] to-[#A78BFA] bg-clip-text text-transparent">
             SOMETHING EXTRAORDINARY.
           </span>
         </h2>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
-          {/* Left: Direct Coordinates & Social Telemetry */}
+        <div className="mt-14 grid gap-10 lg:grid-cols-12 xl:gap-14">
           <div className="space-y-6 lg:col-span-6">
-            <p className="max-w-lg text-base leading-relaxed text-slate-300">
+            <p className="max-w-xl text-base leading-relaxed text-slate-300 lg:text-lg">
               Open to software engineering roles, full-stack &amp; Generative AI internships or
               full-time opportunities, and ambitious technical collaborations.
             </p>
 
-            {/* Primary Email Copy + Mailto Card */}
             <div className="hud-glass telemetry-corners rounded-2xl p-6">
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
                 DIRECT TRANSMISSION CHANNEL
@@ -85,7 +81,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onBackToTop }) =
                 <a
                   href={`mailto:${RESUME_DATA.identity.email}`}
                   data-cursor="MAIL"
-                  className="font-display text-lg font-bold text-white transition hover:text-[#00E5FF] sm:text-xl"
+                  className="font-display text-lg font-bold text-white transition hover:text-[#00E5FF] sm:text-2xl"
                 >
                   {RESUME_DATA.identity.email}
                 </a>
@@ -101,7 +97,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onBackToTop }) =
               </div>
             </div>
 
-            {/* Verified Contact & Profile Links */}
             <div className="grid gap-3 sm:grid-cols-2">
               <a
                 href={RESUME_DATA.identity.github}
@@ -173,7 +168,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onBackToTop }) =
                 href={RESUME_DATA.identity.resumePdfPath}
                 download={RESUME_DATA.identity.resumeDownloadName}
                 cursorLabel="PDF"
-                className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:border-[#00E5FF]/60 hover:text-[#00E5FF]"
+                className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.05] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:border-[#00E5FF]/60 hover:text-[#00E5FF]"
               >
                 <Download className="h-4 w-4" />
                 <span>DOWNLOAD FULL RESUME (PDF)</span>
@@ -181,11 +176,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onBackToTop }) =
             </div>
           </div>
 
-          {/* Right: Interactive Mailto Transmission Composer */}
           <div className="lg:col-span-6">
             <form
               onSubmit={handleTransmit}
-              className="hud-glass telemetry-corners space-y-5 rounded-3xl p-6 sm:p-8"
+              className="hud-glass telemetry-corners space-y-5 rounded-3xl p-6 sm:p-8 xl:p-10"
             >
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#00E5FF]">
@@ -254,7 +248,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onBackToTop }) =
           </div>
         </div>
 
-        {/* Bottom Footer Signature & Back To Launchpad */}
         <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8 font-mono text-[11px] tracking-[0.16em] text-slate-500">
           <div>
             © {new Date().getFullYear()} {RESUME_DATA.identity.name.toUpperCase()} · CRAFTED WITH

@@ -38,23 +38,23 @@ export const AboutSection: React.FC = () => {
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -py * 12, ry: px * 14 });
+    setTilt({ rx: -py * 10, ry: px * 12 });
   };
 
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative px-4 py-24 sm:px-6 lg:px-10 lg:py-32"
+      className="relative w-full px-5 py-24 sm:px-8 lg:px-12 xl:px-16 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
-        {/* Sector Header */}
-        <div className="about-reveal mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
+      <div className="mx-auto w-full max-w-[1680px]">
+        {/* Full-Width Sector Header */}
+        <div className="about-reveal mb-14 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#00E5FF]">
               02 // ENGINEER DOSSIER
             </div>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl xl:text-6xl">
               THE ENGINEER BEHIND THE TELEMETRY
             </h2>
           </div>
@@ -63,10 +63,10 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Main Split Grid: Interactive 3D Holographic Profile + Narrative */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        {/* Wide 12-Column Editorial Layout */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start xl:gap-12">
           {/* Left: Interactive 3D Perspective Monolith */}
-          <div className="about-reveal lg:col-span-5" style={{ perspective: '1200px' }}>
+          <div className="about-reveal lg:col-span-5 xl:col-span-4" style={{ perspective: '1200px' }}>
             <div
               ref={cardRef}
               onMouseMove={handleCardMove}
@@ -76,15 +76,13 @@ export const AboutSection: React.FC = () => {
                 transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                 transition:
                   tilt.rx === 0 && tilt.ry === 0
-                    ? 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)'
-                    : 'transform 0.1s linear',
+                    ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
+                    : 'transform 0.09s linear',
               }}
               className="hud-glass telemetry-corners relative overflow-hidden rounded-3xl p-6 sm:p-8"
             >
-              {/* Subtle animated scanline */}
               <div className="scanline-sweep pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#00E5FF]/[0.06] to-transparent" />
 
-              {/* Abstract 3D Holographic Orbital Emblem */}
               <div className="relative mx-auto mb-6 flex h-52 w-52 items-center justify-center">
                 <svg viewBox="0 0 220 220" className="h-full w-full">
                   <defs>
@@ -163,12 +161,11 @@ export const AboutSection: React.FC = () => {
                   full-stack &amp; Generative AI systems.
                 </p>
 
-                {/* Verified Academic & Certification Signals */}
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   {RESUME_DATA.about.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"
+                      className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition hover:border-[#00E5FF]/35"
                     >
                       <div className="font-display text-2xl font-extrabold text-white">
                         {metric.value}
@@ -185,22 +182,23 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Story, Strengths & Trajectory */}
-          <div className="space-y-8 lg:col-span-7">
-            <div className="about-reveal">
-              <h3 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
+          {/* Right: Story, Strengths & Horizontal Academic Trajectory */}
+          <div className="space-y-8 lg:col-span-7 xl:col-span-8">
+            <div className="about-reveal hud-glass rounded-3xl p-6 sm:p-8 lg:p-10">
+              <h3 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl xl:text-4xl">
                 {RESUME_DATA.about.headline}
               </h3>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-300">
+              <div className="mt-6 grid gap-5 text-base leading-relaxed text-slate-300 xl:grid-cols-2">
                 {RESUME_DATA.about.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
+                  <p key={idx} className={idx === 2 ? 'xl:col-span-2' : ''}>
+                    {p}
+                  </p>
                 ))}
               </div>
             </div>
 
-            {/* Core CS Coursework + Engineering Mindset */}
-            <div className="about-reveal grid gap-4 sm:grid-cols-2">
-              <div className="carbon-surface rounded-2xl border border-white/[0.08] p-5">
+            <div className="about-reveal grid gap-5 sm:grid-cols-2">
+              <div className="carbon-surface rounded-2xl border border-white/[0.08] p-6">
                 <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#00E5FF]">
                   <Cpu className="h-4 w-4" />
                   <span>CORE CS FOUNDATION</span>
@@ -209,7 +207,7 @@ export const AboutSection: React.FC = () => {
                   {RESUME_DATA.about.coursework.map((course) => (
                     <span
                       key={course}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-200"
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-slate-200"
                     >
                       {course}
                     </span>
@@ -217,8 +215,8 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="carbon-surface rounded-2xl border border-white/[0.08] p-5">
-                <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7C3AED]">
+              <div className="carbon-surface rounded-2xl border border-white/[0.08] p-6">
+                <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA]">
                   <Sparkles className="h-4 w-4 text-[#A78BFA]" />
                   <span>OPERATING PRINCIPLES</span>
                 </div>
@@ -226,7 +224,7 @@ export const AboutSection: React.FC = () => {
                   {RESUME_DATA.about.softSkills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-md border border-[#7C3AED]/30 bg-[#7C3AED]/10 px-2.5 py-1 font-mono text-[11px] text-slate-200"
+                      className="rounded-md border border-[#7C3AED]/35 bg-[#7C3AED]/10 px-3 py-1.5 font-mono text-[11px] text-slate-200"
                     >
                       {skill}
                     </span>
@@ -235,46 +233,53 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Educational Progression Track */}
-            <div className="about-reveal rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-              <div className="mb-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                <GraduationCap className="h-4 w-4 text-[#00E5FF]" />
-                <span>ACADEMIC TRAJECTORY</span>
+            {/* Wide 3-Column Academic Trajectory Cards */}
+            <div className="about-reveal rounded-3xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
+              <div className="mb-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                <span className="flex items-center gap-2">
+                  <GraduationCap className="h-4 w-4 text-[#00E5FF]" />
+                  <span>ACADEMIC TRAJECTORY</span>
+                </span>
+                <span className="hidden text-[#00E5FF] sm:inline">03 MILESTONES</span>
               </div>
 
-              <div className="relative space-y-5 border-l border-white/10 pl-5">
-                <div className="relative">
-                  <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-[#00E5FF] shadow-[0_0_10px_#00E5FF]" />
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-semibold text-white">
-                      Vellore Institute of Technology - Amaravati
-                    </div>
-                    <span className="font-mono text-[11px] text-[#00E5FF]">AUG 2023 — CURRENT</span>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="rounded-2xl border border-[#00E5FF]/30 bg-[#00E5FF]/[0.05] p-5">
+                  <div className="font-mono text-[10px] tracking-[0.16em] text-[#00E5FF]">
+                    AUG 2023 — CURRENT
                   </div>
-                  <div className="mt-1 text-sm text-slate-400">
-                    B.Tech in Computer Science &amp; Engineering (Core) · GPA: 9.0 / 10.0
+                  <div className="mt-2 font-display text-lg font-bold text-white">
+                    VIT - Amaravati
+                  </div>
+                  <div className="mt-1 text-xs text-slate-300">B.Tech in CSE Core</div>
+                  <div className="mt-3 font-mono text-sm font-semibold text-[#00E5FF]">
+                    9.0 / 10.0 GPA
                   </div>
                 </div>
 
-                <div className="relative">
-                  <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border border-[#2563EB] bg-[#05070B]" />
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-semibold text-white">FIITJEE Junior College</div>
-                    <span className="font-mono text-[11px] text-slate-400">INTERMEDIATE (12TH)</span>
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+                  <div className="font-mono text-[10px] tracking-[0.16em] text-slate-400">
+                    INTERMEDIATE (12TH)
                   </div>
-                  <div className="mt-1 text-sm text-slate-400">MPC Stream · 92.2%</div>
+                  <div className="mt-2 font-display text-lg font-bold text-white">
+                    FIITJEE Junior College
+                  </div>
+                  <div className="mt-1 text-xs text-slate-300">MPC Stream</div>
+                  <div className="mt-3 font-mono text-sm font-semibold text-white">92.2%</div>
                 </div>
 
-                <div className="relative">
-                  <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border border-[#10B981] bg-[#05070B]" />
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-semibold text-white">VIBGYOR International School</div>
-                    <span className="font-mono text-[11px] text-slate-400">10TH GRADE</span>
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+                  <div className="font-mono text-[10px] tracking-[0.16em] text-[#10B981]">
+                    10TH GRADE
                   </div>
-                  <div className="mt-1 flex items-center gap-2 text-sm text-slate-400">
+                  <div className="mt-2 font-display text-lg font-bold text-white">
+                    VIBGYOR Int&apos;l School
+                  </div>
+                  <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-300">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
-                    <span>100% Score</span>
+                    <span>Board Examinations</span>
                   </div>
+                  <div className="mt-3 font-mono text-sm font-semibold text-[#10B981]">100%</div>
                 </div>
               </div>
             </div>

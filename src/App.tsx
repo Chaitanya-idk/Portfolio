@@ -22,7 +22,7 @@ const SpaceTelemetryScene = React.lazy(() =>
 );
 
 const SectorBridge: React.FC<{ from: string; to: string }> = ({ from, to }) => (
-  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10" aria-hidden="true">
+  <div className="mx-auto w-full max-w-[1680px] px-5 sm:px-8 lg:px-12 xl:px-16" aria-hidden="true">
     <div className="flex items-center gap-4">
       <span className="font-mono text-[9px] tracking-[0.24em] text-slate-500">
         {from} → {to}
@@ -87,7 +87,7 @@ export function App() {
 
   return (
     <TelemetryProvider>
-      <div className="relative min-h-screen bg-[#05070B] text-[#F1F5F9]">
+      <div className="relative min-h-screen w-full overflow-x-clip bg-[#05070B] text-[#F1F5F9]">
         <Preloader onComplete={() => setReady(true)} />
         <CustomCursor />
 
@@ -108,7 +108,7 @@ export function App() {
           onNavigate={handleNavigate}
         />
 
-        <main>
+        <main className="w-full">
           <HeroSection ready={ready} onExploreWork={() => handleNavigate('projects')} />
           <SectorBridge from="01 LAUNCHPAD" to="02 DOSSIER" />
           <AboutSection />

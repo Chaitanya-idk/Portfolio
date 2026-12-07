@@ -62,7 +62,7 @@ export const TechStackSection: React.FC = () => {
     let rafId = 0;
     const tick = () => {
       if (!dragRef.current.active) {
-        setRotation((prev) => ({ rx: prev.rx, ry: prev.ry + 0.0032 }));
+        setRotation((prev) => ({ rx: prev.rx, ry: prev.ry + 0.003 }));
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -137,15 +137,15 @@ export const TechStackSection: React.FC = () => {
     <section
       id="tech-stack"
       ref={sectionRef}
-      className="relative px-4 py-24 sm:px-6 lg:px-10 lg:py-32"
+      className="relative w-full px-5 py-24 sm:px-8 lg:px-12 xl:px-16 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto w-full max-w-[1680px]">
         <div className="stack-reveal mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#00E5FF]">
               04 // ENGINEERING ARSENAL
             </div>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl xl:text-6xl">
               TECH STACK CONSTELLATION
             </h2>
           </div>
@@ -154,8 +154,8 @@ export const TechStackSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="stack-reveal lg:col-span-5">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center xl:gap-12">
+          <div className="stack-reveal lg:col-span-5 xl:col-span-4">
             <div
               onPointerDown={(e) => {
                 dragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
@@ -179,7 +179,7 @@ export const TechStackSection: React.FC = () => {
                 dragRef.current.active = false;
               }}
               data-cursor="DRAG"
-              className="hud-glass telemetry-corners relative mx-auto aspect-square w-full max-w-[460px] touch-none select-none overflow-hidden rounded-3xl p-4 lg:mx-0"
+              className="hud-glass telemetry-corners relative mx-auto aspect-square w-full max-w-[520px] touch-none select-none overflow-hidden rounded-3xl p-4 lg:mx-0"
             >
               <div className="pointer-events-none absolute inset-6 rounded-full border border-dashed border-white/[0.08]" />
               <div className="pointer-events-none absolute inset-16 rounded-full border border-[#00E5FF]/15" />
@@ -255,13 +255,13 @@ export const TechStackSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="stack-reveal space-y-5 lg:col-span-7">
+          <div className="stack-reveal space-y-5 lg:col-span-7 xl:col-span-8">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
                 data-cursor="ALL"
-                className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
+                className={`rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
                   selectedCategory === 'all'
                     ? 'border-[#00E5FF] bg-[#00E5FF] font-semibold text-[#05070B]'
                     : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/30'
@@ -275,7 +275,7 @@ export const TechStackSection: React.FC = () => {
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   data-cursor={cat.code}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition ${
+                  className={`rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition ${
                     selectedCategory === cat.id
                       ? 'border-[#00E5FF] bg-[#00E5FF]/15 font-semibold text-[#00E5FF]'
                       : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-white'
@@ -293,13 +293,14 @@ export const TechStackSection: React.FC = () => {
               </div>
             )}
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {RESUME_DATA.skillCategories.map((cat) => {
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {RESUME_DATA.skillCategories.map((cat, idx) => {
                 const dimmed = selectedCategory !== 'all' && selectedCategory !== cat.id;
+                const spanWide = idx === 1 ? 'xl:col-span-2' : '';
                 return (
                   <div
                     key={cat.id}
-                    className={`carbon-surface rounded-2xl border p-5 transition-all duration-300 ${
+                    className={`carbon-surface rounded-2xl border p-5 transition-all duration-300 ${spanWide} ${
                       dimmed
                         ? 'border-white/[0.04] opacity-40'
                         : 'border-white/[0.09] hover:border-white/20'
