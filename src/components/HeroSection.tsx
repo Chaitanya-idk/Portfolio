@@ -79,7 +79,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExploreWork }
 
       {/* Full-Width Asymmetric Hero Stage */}
       <div className="mx-auto my-auto grid w-full max-w-[1680px] items-end gap-10 py-10 lg:grid-cols-12">
-        <div className="lg:col-span-8 xl:col-span-9">
+        <div className="min-w-0 lg:col-span-8 xl:col-span-9">
           <div className="hero-reveal mb-6 inline-flex flex-wrap items-center gap-3 rounded-full border border-[#00E5FF]/35 bg-[#00E5FF]/[0.08] px-4 py-1.5 backdrop-blur-md">
             <Terminal className="h-3.5 w-3.5 text-[#00E5FF]" />
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white">
@@ -87,11 +87,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExploreWork }
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(2.75rem,7.8vw,7.4rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-white">
-            <span className="hero-line-mask block overflow-hidden">
+          <h1 className="font-display text-[clamp(2.05rem,4.7vw,5.1rem)] font-extrabold leading-[0.96] tracking-[-0.03em] text-white">
+            <span className="hero-line-mask block overflow-y-clip pb-1">
               <span className="block">CHALLENGING</span>
             </span>
-            <span className="hero-line-mask block overflow-hidden">
+            <span className="hero-line-mask block overflow-y-clip pb-1">
               <span className="block">
                 THE{' '}
                 <span className="bg-gradient-to-r from-[#00E5FF] via-[#60A5FA] to-[#A78BFA] bg-clip-text text-transparent">
@@ -99,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExploreWork }
                 </span>
               </span>
             </span>
-            <span className="hero-line-mask block overflow-hidden">
+            <span className="hero-line-mask block overflow-y-clip pb-1">
               <span className="block">OF CODE.</span>
             </span>
           </h1>

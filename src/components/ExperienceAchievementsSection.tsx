@@ -1,44 +1,65 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Award, CheckCircle2, Compass } from 'lucide-react';
+import { ArrowUpRight, Award, CheckCircle2, Compass, ShieldCheck } from 'lucide-react';
 import { RESUME_DATA } from '../data/resume';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const ExperienceAchievementsSection: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const expRef = useRef<HTMLElement>(null);
+  const achRef = useRef<HTMLElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion) return;
+
     const ctx = gsap.context(() => {
-      gsap.from('.timeline-card', {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 76%',
-          once: true,
-        },
-      });
-    }, sectionRef);
+      if (expRef.current) {
+        gsap.from(expRef.current.querySelectorAll('.exp-card'), {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: expRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+      }
+
+      if (achRef.current) {
+        gsap.from(achRef.current.querySelectorAll('.ach-card'), {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: achRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      }
+    });
 
     return () => ctx.revert();
   }, [reducedMotion]);
 
+  const certifications = RESUME_DATA.achievements.filter((a) => a.sector === 'achievement');
+  const academicHonors = RESUME_DATA.achievements.filter((a) => a.sector === 'education');
+
   return (
-    <div
-      ref={sectionRef}
-      className="relative w-full px-5 py-24 sm:px-8 lg:px-12 xl:px-16 lg:py-32"
-    >
-      <div className="mx-auto w-full max-w-[1680px] space-y-28">
+    <div className="relative w-full px-5 py-24 sm:px-8 lg:px-12 xl:px-16 lg:py-32">
+      <div className="mx-auto w-full max-w-[1680px] space-y-24">
         {/* 05 — EXPERIENCE & LEADERSHIP */}
-        <section id="experience" className="scroll-mt-24">
+        <section id="experience" ref={expRef} className="scroll-mt-24">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#00E5FF]">
@@ -53,12 +74,11 @@ export const ExperienceAchievementsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Horizontal 3-Column Flight Log Grid on Desktop */}
           <div className="grid gap-6 lg:grid-cols-3">
             {RESUME_DATA.experienceEntries.map((entry, idx) => (
               <div
                 key={entry.id}
-                className="timeline-card hud-glass telemetry-corners flex flex-col justify-between rounded-3xl p-6 sm:p-8"
+                className="exp-card hud-glass telemetry-corners flex flex-col justify-between rounded-3xl p-6 sm:p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -98,7 +118,7 @@ export const ExperienceAchievementsSection: React.FC = () => {
         </section>
 
         {/* 06 — ACHIEVEMENTS & CERTIFICATIONS */}
-        <section id="achievements" className="scroll-mt-24">
+        <section id="achievements" ref={achRef} className="scroll-mt-24">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#A78BFA]">
@@ -113,44 +133,91 @@ export const ExperienceAchievementsSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {RESUME_DATA.achievements.map((item) => (
+          {/* 2-Column Verified Industry Certifications */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {certifications.map((cert, idx) => (
               <div
-                key={item.id}
-                className="timeline-card carbon-surface telemetry-corners flex flex-col justify-between rounded-3xl border border-white/[0.09] p-6 transition hover:border-[#00E5FF]/40 sm:p-7"
+                key={cert.id}
+                className="ach-card hud-glass telemetry-corners flex flex-col justify-between rounded-3xl p-6 transition hover:border-[#00E5FF]/45 sm:p-8"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00E5FF]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00E5FF]">
                       <Award className="h-3.5 w-3.5" />
-                      <span>{item.tag}</span>
+                      <span>
+                        0{idx + 1} · {cert.tag}
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#10B981]">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      <span>{cert.period}</span>
                     </span>
                   </div>
-                  <div className="mt-2 font-mono text-[10px] tracking-[0.16em] text-slate-400">
-                    {item.period}
-                  </div>
 
-                  <h3 className="mt-4 font-display text-xl font-bold text-white">
-                    {item.title}
+                  <h3 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
+                    {cert.title}
                   </h3>
-                  <div className="mt-1 font-mono text-xs text-slate-400">{item.organization}</div>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{item.summary}</p>
+                  <div className="mt-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#00E5FF]">
+                    {cert.organization}
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    {cert.summary}
+                  </p>
                 </div>
 
-                {item.link && (
-                  <div className="mt-6 border-t border-white/[0.08] pt-4">
+                {cert.link && (
+                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+                      {cert.highlights[0]}
+                    </span>
                     <a
-                      href={item.link.url}
+                      href={cert.link.url}
                       target="_blank"
                       rel="noreferrer"
                       data-cursor="VERIFY"
-                      className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#00E5FF] transition hover:text-white"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/10 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#00E5FF] transition hover:bg-[#00E5FF] hover:text-[#05070B]"
                     >
-                      <span>{item.link.label}</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <span>{cert.link.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 )}
+              </div>
+            ))}
+          </div>
+
+          {/* Balanced 3-Column Academic Distinctions Row */}
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="ach-card carbon-surface telemetry-corners rounded-2xl border border-white/[0.09] p-6">
+              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em]">
+                <span className="text-[#00E5FF]">B.TECH CSE CORE</span>
+                <span className="text-slate-400">2023 — CURRENT</span>
+              </div>
+              <div className="mt-3 font-display text-3xl font-extrabold text-white">
+                9.0 <span className="text-base font-semibold text-[#00E5FF]">/ 10.0 GPA</span>
+              </div>
+              <div className="mt-1 text-sm font-medium text-slate-200">
+                Vellore Institute of Technology - Amaravati
+              </div>
+              <div className="mt-1 text-xs text-slate-400">
+                Data Structures, OOP with Java, DBMS, Operating Systems, Machine Learning
+              </div>
+            </div>
+
+            {academicHonors.map((item) => (
+              <div
+                key={item.id}
+                className="ach-card carbon-surface telemetry-corners rounded-2xl border border-white/[0.09] p-6"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em]">
+                  <span className="text-[#A78BFA]">{item.tag}</span>
+                  <span className="text-slate-400">{item.period}</span>
+                </div>
+                <div className="mt-3 font-display text-3xl font-extrabold text-white">
+                  {item.title}
+                </div>
+                <div className="mt-1 text-sm font-medium text-slate-200">{item.organization}</div>
+                <div className="mt-1 text-xs text-slate-400">{item.summary}</div>
               </div>
             ))}
           </div>
