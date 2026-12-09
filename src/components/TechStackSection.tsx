@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Cpu } from 'lucide-react';
+import { ArrowUpRight, Cpu } from 'lucide-react';
 import { RESUME_DATA } from '../data/resume';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
@@ -332,6 +332,21 @@ export const TechStackSection: React.FC = () => {
                         </span>
                       ))}
                     </div>
+                    {cat.activeTrack && (
+                      <div className="mt-4 border-t border-white/[0.07] pt-3">
+                        <a
+                          href={cat.activeTrack.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor="RUST"
+                          className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#00E5FF] transition hover:text-white"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                          <span>{cat.activeTrack.label}</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 );
               })}

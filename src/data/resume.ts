@@ -24,6 +24,10 @@ export interface SkillCategory {
   description: string;
   accent: string;
   skills: string[];
+  activeTrack?: {
+    label: string;
+    url: string;
+  };
 }
 
 export interface TimelineEntry {
@@ -165,7 +169,11 @@ export const RESUME_DATA = {
       shortLabel: 'Languages',
       description: 'Core compiled, systems, web, and relational query languages.',
       accent: '#00E5FF',
-      skills: ['Java', 'Python', 'C++', 'JavaScript', 'TypeScript', 'SQL'],
+      skills: ['Java', 'Python', 'C++', 'Rust', 'JavaScript', 'TypeScript', 'SQL'],
+      activeTrack: {
+        label: 'Learning & Building in Rust',
+        url: 'https://github.com/Chaitanya-idk/Rust',
+      },
     },
     {
       id: 'genai',
